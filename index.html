@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Structural ROM Lab — Moving Load Experiment</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="shell">
+<header class="topbar">
+ <a class="brand" href="./"><span class="brand-symbol">S/</span><span>STRUCTURAL <b>ROM LAB</b></span></a>
+ <div class="top-status"><span class="pulse"></span> EXPERIMENT READY <span class="top-divider"></span> COMPUTATIONAL MECHANICS</div>
+</header>
+<main>
+<section class="heading">
+ <div><div class="eyebrow">EXPERIMENT 01 / MOVING LOAD + LOCAL STIFFNESS LOSS</div><h1>Structural response,<br><i>at every position.</i></h1>
+ <p>Move a load across a weakened cantilever. Inspect the 3D response and compare the reference solution with a reduced prediction.</p></div>
+ <div class="heading-mark"><span>01</span><small>FEM<br>→ ROM</small></div>
+</section>
+<div class="layout">
+<aside class="side panel">
+ <div class="section-title">EXPERIMENT SETUP <button id="reset" class="quiet">RESET ↺</button></div>
+ <div class="control"><label for="load">Applied load <output id="loadVal">12 kN</output></label><input id="load" type="range" min="2" max="20" value="12" step="1"><div class="ends"><span>2 kN</span><span>20 kN</span></div></div>
+ <div class="control"><label for="loss">Local stiffness loss <output id="lossVal">35%</output></label><input id="loss" type="range" min="0" max="70" value="35" step="5"><div class="ends"><span>0%</span><span>70%</span></div></div>
+ <div class="control"><label for="weak">Weak-section position <output id="weakVal">62%</output></label><input id="weak" type="range" min="15" max="85" value="62"><div class="ends"><span>Support</span><span>Free end</span></div></div>
+ <div class="control"><label for="pos">Load position <output id="posVal">74%</output></label><input id="pos" type="range" min="5" max="95" value="74"><div class="ends"><span>Support</span><span>Free end</span></div><button id="animate" class="primary"><span id="animIcon">▶</span><span id="animText">Animate moving load</span></button></div>
+ <div class="control toggles"><label class="check"><input id="showUndeformed" type="checkbox" checked> Show undeformed outline</label><label class="check"><input id="showROM" type="checkbox" checked> Show reduced prediction</label><label class="check"><input id="showDamage" type="checkbox" checked> Show weak section</label></div>
+ <div class="note"><b>MODEL</b><span>Linear elastic Euler–Bernoulli beam elements. Local EI reduction is applied in the weakened zone.</span></div>
+</aside>
+<section class="maincol">
+ <section class="panel scene-panel">
+  <div class="panel-head"><div><div class="section-title">3D STRUCTURE</div><div class="subhead">Drag to orbit · scroll to zoom</div></div><div class="scene-legend"><span><i class="dot fem"></i> FEM reference</span><span><i class="dot rom"></i> Reduced estimate</span><span><i class="dot weak"></i> Weak section</span></div></div>
+  <div id="scene" aria-label="Interactive three-dimensional beam simulation"></div>
+  <div class="scene-foot"><span>FIXED SUPPORT</span><span>FREE END →</span><span id="sceneHint">DEFORMATION SCALE: AUTO</span></div>
+ </section>
+ <section class="metrics">
+  <div class="metric"><span>FEM TIP DEFLECTION</span><strong id="femMetric">—</strong><small>Reference displacement</small></div>
+  <div class="metric"><span>ROM TIP DEFLECTION</span><strong id="romMetric">—</strong><small>Reduced prediction</small></div>
+  <div class="metric"><span>RELATIVE FIELD ERROR</span><strong id="errMetric">—</strong><small>Computed from both fields</small></div>
+ </section>
+ <section class="lower">
+  <div class="panel chart"><div class="panel-head"><div><div class="section-title">DISPLACEMENT PROFILE</div><div class="subhead">Vertical displacement along beam length</div></div><span class="chart-unit">x / L</span></div><canvas id="plot"></canvas><div class="chart-legend"><span><i class="dot fem"></i> FEM</span><span><i class="dot rom"></i> ROM</span></div></div>
+  <div class="panel insight"><div class="section-title">MODEL NOTES</div><div class="steps"><div><b>01</b><span><strong>FEM reference</strong><small>Beam-element stiffness system solved for the current load and local EI.</small></span></div><div><b>02</b><span><strong>Reduced estimate</strong><small>Compact response estimate derived from a reference shape family.</small></span></div><div><b>03</b><span><strong>Compare</strong><small>Field error updates with the experimental controls.</small></span></div></div><div class="notice">Educational prototype. Validate the reduced model on held-out cases before reporting academic performance.</div></div>
+ </section>
+</section>
+</div>
+<footer><span>PHYSICS-GUIDED REDUCED-ORDER ML</span><span>Interactive experiment · Not for structural design</span></footer>
+</main>
+</div>
+<script type="module" src="app.js"></script>
+</body></html>
